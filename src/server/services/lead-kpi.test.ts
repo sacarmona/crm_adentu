@@ -157,7 +157,7 @@ describe("weeklyResults", () => {
     expect(result[1]).toMatchObject({ gross: 3, unique: 2 });
   });
 
-  it("cuenta aparte los captados con respuesta (contactado, calificado o convertido)", () => {
+  it("cuenta aparte los captados con respuesta (contactado, calificado, convertido o descartado)", () => {
     const result = weeklyResults(leads, at("2026-11-12T10:00:00"), 2);
     // 03-nov: el unico lead esta calificado -> 1 con respuesta
     expect(result[0].responded).toBe(1);
@@ -165,8 +165,8 @@ describe("weeklyResults", () => {
     expect(result[1].responded).toBe(1);
   });
 
-  it("nuevo, sin respuesta y descartado no cuentan como con respuesta", () => {
-    const nonResponded = [LeadStatus.NUEVO, LeadStatus.SIN_RESPUESTA, LeadStatus.DESCARTADO].map((status, i) => ({
+  it("nuevo y sin respuesta no cuentan como con respuesta", () => {
+    const nonResponded = [LeadStatus.NUEVO, LeadStatus.SIN_RESPUESTA].map((status, i) => ({
       contactName: `P${i}`,
       companyName: `Empresa ${i}`,
       serviceId: "s1",
@@ -174,7 +174,14 @@ describe("weeklyResults", () => {
       status,
     }));
     const result = weeklyResults(nonResponded, at("2026-11-12T10:00:00"), 1);
-    expect(result[0]).toMatchObject({ unique: 3, responded: 0 });
+    expect(result[0]).toMatchObject({ unique: 2, responded: 0 });
+  });
+
+  it("descartado cuenta como con respuesta", () => {
+    const discarded = [
+      { contactName: "A", companyName: "Enel", serviceId: "s1", createdAt: at("2026-11-10T09:00:00"), status: LeadStatus.DESCARTADO },
+    ];
+    expect(weeklyResults(discarded, at("2026-11-12T10:00:00"), 1)[0]).toMatchObject({ unique: 1, responded: 1 });
   });
 
   it("convertido cuenta como con respuesta y nunca supera a los captados", () => {

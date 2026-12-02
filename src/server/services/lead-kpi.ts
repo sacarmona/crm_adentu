@@ -6,7 +6,7 @@ import { normalizeName } from "../../lib/normalize";
 export const WEEKLY_LEAD_GOAL = 40;
 
 /**
- * Meta de leads nuevos únicos CON RESPUESTA por semana (contactado, calificado o convertido).
+ * Meta de leads nuevos únicos CON RESPUESTA por semana (contactado, calificado, convertido o descartado).
  * Se mide sobre los leads creados en la semana, igual que la captación.
  */
 export const WEEKLY_RESPONDED_GOAL = 20;
@@ -89,13 +89,14 @@ export function expectedToDate(now: Date, goal = WEEKLY_LEAD_GOAL): number {
 }
 
 /**
- * Estados que cuentan como "con respuesta": el lead ya tuvo contacto efectivo con el cliente.
- * Quedan fuera Nuevo (sin gestionar), Sin respuesta (se intento y no contestaron) y Descartado.
+ * Estados que cuentan como "con respuesta": el lead ya fue gestionado y tuvo un desenlace.
+ * Quedan fuera solo Nuevo (sin gestionar) y Sin respuesta (se intento y no contestaron).
  */
 export const RESPONDED_STATUSES: readonly LeadStatus[] = [
   LeadStatus.CONTACTADO,
   LeadStatus.CALIFICADO,
   LeadStatus.CONVERTIDO,
+  LeadStatus.DESCARTADO,
 ];
 
 export function isResponded(status: LeadStatus): boolean {

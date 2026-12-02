@@ -137,7 +137,7 @@ export function LeadKpiPanel({
                 <dd className="font-semibold tabular-nums">{respondedPct}%</dd>
               </div>
             </dl>
-            <p className="mt-1.5 text-[11px] text-slate-400">Contactados, calificados o convertidos.</p>
+            <p className="mt-1.5 text-[11px] text-slate-400">Contactados, calificados, convertidos o descartados.</p>
           </div>
 
           <p className="mt-3 text-xs text-slate-500">
